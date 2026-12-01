@@ -28,6 +28,7 @@ from Snippets._passes_laje import (
     tem_passe_perto
 )
 from Snippets._wbs_engine import auto_ordinal
+from Snippets._lajes_modelo import LajesDoModelo
 from Snippets._passes_papel import (
     NOMES_TUB, NOMES_VANITY, RISER, classificar, comentario, sem_codigo
 )
@@ -484,68 +485,17 @@ class SlabNotFound(Exception):
     pass
 
 
-class SlabFinder(object):
+class SlabFinder(LajesDoModelo):
     """Lajes (Floor) do projeto e dos vinculos carregados, lidas uma vez.
 
-    No CIQ cada passe tem 3 a 8 lajes empilhadas sob o XY (uma por pavimento):
-    vale a de topo na cota do nivel do passe.
+    Desde 01/12/2026 o metodo mora em `Snippets._lajes_modelo` (era copiado
+    aqui, no LOG e no DistribuirFixtures). No CIQ cada passe tem 3 a 8 lajes
+    empilhadas sob o XY (uma por pavimento): vale a de topo na cota do nivel.
     """
-    def __init__(self, doc):
-        self._floors = []
-        self._add(doc, None)
-        for link in FilteredElementCollector(doc).OfClass(RevitLinkInstance):
-            link_doc = link.GetLinkDocument()
-            if link_doc is not None:
-                self._add(link_doc, link.GetTotalTransform())
-
-    def _add(self, document, transform):
-        inverse = transform.Inverse if transform is not None else None
-        for floor in FilteredElementCollector(document).OfClass(Floor):
-            box = floor.get_BoundingBox(None)
-            if box is not None:
-                self._floors.append((floor, transform, inverse, box))
-
-    @staticmethod
-    def _z_on(floor, transform, refs, local):
-        """Z (projeto) da face sob o ponto; None se a face nao esta ali."""
-        for ref in refs:
-            face = floor.GetGeometryObjectFromReference(ref)
-            if not isinstance(face, Face):
-                continue
-            proj = face.Project(local)
-            if proj is None:
-                continue
-            p = proj.XYZPoint
-            if math.hypot(p.X - local.X, p.Y - local.Y) > 0.01:
-                continue
-            return (transform.OfPoint(p) if transform is not None else p).Z
-        return None
 
     def slab_at(self, x, y, top_z):
-        """(topo, fundo) em pes, coordenadas do projeto; None se nao ha laje.
-
-        Junta TODAS as lajes sob o XY ate _SLAB_DEPTH abaixo da cota e deixa
-        `laje_no_ponto` decidir: a mais funda entre as de topo na cota, mais as
-        encostadas embaixo (engrossamento modelado como laje separada).
-        """
-        point = XYZ(x, y, top_z)
-        slabs = []
-        for floor, transform, inverse, box in self._floors:
-            local = inverse.OfPoint(point) if inverse is not None else point
-            if not (box.Min.X <= local.X <= box.Max.X and box.Min.Y <= local.Y <= box.Max.Y):
-                continue
-            if box.Max.Z < local.Z - _SLAB_DEPTH or box.Min.Z > local.Z + _SLAB_TOP_TOL:
-                continue            # laje de outro pavimento
-            top = self._z_on(floor, transform, HostObjectUtils.GetTopFaces(floor), local)
-            if top is None or not (top_z - _SLAB_DEPTH <= top <= top_z + _SLAB_TOP_TOL):
-                continue
-            bottom = self._z_on(floor, transform, HostObjectUtils.GetBottomFaces(floor), local)
-            if bottom is None:
-                thickness = floor.get_Parameter(BuiltInParameter.FLOOR_ATTR_THICKNESS_PARAM)
-                bottom = top - thickness.AsDouble() if thickness else None
-            if bottom is not None:
-                slabs.append((top, bottom))
-        return laje_no_ponto(slabs, top_z, _SLAB_TOP_TOL)
+        """(topo, fundo) em pes, coordenadas do projeto; None se nao ha laje."""
+        return self.no_ponto(x, y, top_z, _SLAB_TOP_TOL, _SLAB_DEPTH)
 
 
 def stacks(fitting):
