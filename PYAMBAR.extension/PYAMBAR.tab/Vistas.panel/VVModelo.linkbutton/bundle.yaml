@@ -1,0 +1,17 @@
+title: "VV do\nModelo"
+
+tooltip: |
+  Abre a Visibilidade/Sobreposição de gráficos do MODELO DE VISTA aplicado
+  à vista ativa e, quando a VV fecha, dá OK na janela "Modelos de vistas".
+
+  A API só abre a VV da vista ativa: o botão abre "Modelos de vistas",
+  seleciona o modelo e clica no "Editar..." de "Modelo de sobreposição V/G".
+  Se algo não bate, avisa e grava diagnóstico em %TEMP%\VVModelo\ — nunca clica às cegas.
+
+  Dica: atribua uma tecla em Opções > Interface do usuário > Atalhos de teclado.
+
+# Nome, não caminho: o assembly já foi carregado pelo startup.py (cópia em APPDATA).
+assembly: PYAMBAR.Nativo
+command_class: PYAMBAR.Nativo.Comandos.VVModeloCommand
+
+author: "Thiago Barreto Sobral Nunes"

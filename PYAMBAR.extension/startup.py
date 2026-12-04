@@ -51,3 +51,17 @@ try:
         else u'em espera (o LOG ainda nao abriu numa obra do servidor)'))
 except Exception:
     _anotar(u'avisos do LOG nao ligaram:\n' + traceback.format_exc())
+
+# C# da extensao (14/10/2026): o painel Snap MEP e um DockablePane, que so se
+# registra enquanto o Revit inicia. A DLL vem de nativo/ ([[_nativo]]).
+try:
+    _EXTENSAO = os.path.dirname(os.path.abspath(__file__))
+    if os.path.join(_EXTENSAO, 'lib') not in sys.path:
+        sys.path.append(os.path.join(_EXTENSAO, 'lib'))
+    from pyrevit import HOST_APP
+    from Snippets import _nativo
+    _anotar(_nativo.carregar(
+        HOST_APP.uiapp, _EXTENSAO,
+        os.path.basename(_EXTENSAO).replace('.extension', '')))
+except Exception:
+    _anotar(u'PYAMBAR.Nativo nao carregou:\n' + traceback.format_exc())

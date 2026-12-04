@@ -9,7 +9,7 @@
   "author_profile": "https://github.com/thiagobarretosn-hue",
   "url": "https://github.com/thiagobarretosn-hue/PYAMBAR.git",
   "website": "https://github.com/thiagobarretosn-hue/PYAMBAR",
-  "version": "2.25.2",
-  "whats_new": "- Slab Passes: a leitura da laje passou a usar o mesmo codigo do LOG e do Distribuir Fixtures (resultado igual, conferido em 18.000 pontos de um modelo real).\n- Slab Passes: removido o video de demonstracao antigo, que mostrava uma versao desatualizada.",
+  "version": "2.26.0",
+  "whats_new": "- Novo botao VV do Modelo (painel Vistas): abre direto a Visibilidade/Graficos do modelo de vista aplicado a vista ativa e confirma a janela Modelos de vistas ao fechar. Da para atribuir uma tecla de atalho (Opcoes > Interface do usuario > Atalhos de teclado).",
   "dependencies": []
 }
