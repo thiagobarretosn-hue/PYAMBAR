@@ -9,7 +9,7 @@
   "author_profile": "https://github.com/thiagobarretosn-hue",
   "url": "https://github.com/thiagobarretosn-hue/PYAMBAR.git",
   "website": "https://github.com/thiagobarretosn-hue/PYAMBAR",
-  "version": "2.26.0",
-  "whats_new": "- Novo botao VV do Modelo (painel Vistas): abre direto a Visibilidade/Graficos do modelo de vista aplicado a vista ativa e confirma a janela Modelos de vistas ao fechar. Da para atribuir uma tecla de atalho (Opcoes > Interface do usuario > Atalhos de teclado).",
+  "version": "2.27.0",
+  "whats_new": "- Novo botao RevitSheet Web (painel Ferramentas): abre as tabelas do modelo, dos vinculos e de outros modelos abertos numa planilha no navegador. Edite, cole do Excel, use formulas (ficam guardadas no modelo; o Revit recebe so o resultado), importe/exporte XLSX e mude campos, filtros (com a lista de valores do projeto) e classificacao. Aplicar no Revit grava tudo num Ctrl+Z; celulas so leitura ficam cinza com o motivo. Opcao Auto atualiza a planilha quando o modelo muda; duplo clique seleciona o elemento no Revit.",
   "dependencies": []
 }

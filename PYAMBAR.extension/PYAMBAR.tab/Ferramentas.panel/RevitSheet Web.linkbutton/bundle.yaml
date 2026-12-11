@@ -1,0 +1,16 @@
+title: "RevitSheet\nWeb"
+
+tooltip: |
+  Abre as tabelas do modelo (e dos vínculos e outros modelos abertos) numa
+  planilha no navegador: editar, colar do Excel, fórmulas, importar/exportar
+  XLSX e mudar campos, filtros e classificação. "Aplicar no Revit" grava numa
+  transação só (um Ctrl+Z). Células só leitura ficam cinza, com o motivo.
+
+  O servidor escuta só nesta máquina (127.0.0.1) e a página só grava com o
+  token da sessão aberta por este botão.
+
+# Nome, não caminho: o assembly já foi carregado pelo startup.py (cópia em APPDATA).
+assembly: PYAMBAR.Nativo
+command_class: PYAMBAR.Planilha.AbrirRevitSheetWeb
+
+author: "Thiago Barreto Sobral Nunes"

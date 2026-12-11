@@ -60,6 +60,11 @@ try:
         sys.path.append(os.path.join(_EXTENSAO, 'lib'))
     from pyrevit import HOST_APP
     from Snippets import _nativo
+    # RevitSheet Pro web (C#): a DLL roda da copia em APPDATA, entao diz onde esta a pagina
+    _RSP_UI = os.path.join(_EXTENSAO, 'lib', 'RevitSheetWeb', 'ui')
+    if os.path.isfile(os.path.join(_RSP_UI, 'index.html')):
+        from System import Environment as _Env
+        _Env.SetEnvironmentVariable('PYAMBAR_RSP_UI', _RSP_UI)
     _anotar(_nativo.carregar(
         HOST_APP.uiapp, _EXTENSAO,
         os.path.basename(_EXTENSAO).replace('.extension', '')))

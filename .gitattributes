@@ -1,0 +1,2 @@
+# Página do RevitSheet Web: build do vite, vai byte a byte (sem conversão de fim de linha)
+PYAMBAR.extension/lib/RevitSheetWeb/ui/** -text
