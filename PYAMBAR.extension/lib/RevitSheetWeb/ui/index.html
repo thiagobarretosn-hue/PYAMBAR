@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <title>RevitSheet Pro</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-  <script type="module" crossorigin src="./assets/index-ClhnnoIo.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BmCn8sn1.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+  <script type="module" crossorigin src="./assets/index-BskfBA3g.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-D4HGvWt-.css">
 </head>
 <body>
 <header>
@@ -18,7 +18,8 @@
     <button id="bConfig" title="Campos, filtros, classificar/agrupar — como as Propriedades da tabela no Revit">⚙ Tabela</button>
     <button id="bRecarregar" title="Lê a tabela de novo do Revit (fórmulas ficam)">↻ Recarregar</button>
     <button id="bImportar" title="Importa XLSX/CSV casando pela coluna ElementId">⇪ Importar</button>
-    <button id="bExportar" title="Exporta a aba atual em XLSX">⇩ Exportar XLSX</button>
+    <button id="bExportar" title="Exporta a aba atual em XLSX (Ctrl+S)">⇩ XLSX</button>
+    <button id="bExportarCsv" title="Exporta a aba atual em CSV (UTF-8, abre no Excel)">⇩ CSV</button>
     <button id="bAplicar" class="pri" disabled title="Grava no Revit: uma transação, um Ctrl+Z">Aplicar no Revit</button>
   </div>
   <input id="arq" type="file" accept=".xlsx,.xls,.csv" hidden>
@@ -36,6 +37,16 @@
     <div id="tabelas"></div>
   </aside>
   <section id="centro">
+    <div id="barra">
+      <input id="filtroTxt" type="search" placeholder="Filtrar linhas…" title="Mostra só as linhas que têm o texto em alguma coluna">
+      <button id="bFiltroCol" title="Filtra pelos valores da coluna da célula selecionada (Ctrl+Shift+L)">▾ Filtrar coluna</button>
+      <label title="Mostra só as linhas com alteração ainda não aplicada"><input id="soAlt" type="checkbox"> Só alteradas</label>
+      <button id="bLimparFiltro" disabled>✕ Limpar filtros</button>
+      <span id="stFiltro" class="mu"></span>
+      <span class="esp"></span>
+      <button id="bLocalizar" title="Localizar e substituir (Ctrl+F / Ctrl+H)">Localizar / substituir</button>
+      <button id="bPreencher" title="Preenche a seleção com um valor (ou só as vazias)">Preencher…</button>
+    </div>
     <div id="planilha"></div>
     <footer id="status">
       <span id="stCel" class="mu">Selecione uma célula</span>
@@ -43,6 +54,6 @@
     </footer>
   </section>
 </main>
-<div id="toast"></div>
+<div id="toast"></div>
 </body>
 </html>

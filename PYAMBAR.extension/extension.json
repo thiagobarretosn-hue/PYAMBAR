@@ -9,7 +9,7 @@
   "author_profile": "https://github.com/thiagobarretosn-hue",
   "url": "https://github.com/thiagobarretosn-hue/PYAMBAR.git",
   "website": "https://github.com/thiagobarretosn-hue/PYAMBAR",
-  "version": "2.27.1",
-  "whats_new": "- O RevitSheet Pro antigo saiu do painel Ferramentas: use o RevitSheet Web, que faz o mesmo e mais (tabelas dos vinculos, formulas, Excel, filtros com a lista de valores do projeto e atualizacao automatica).",
+  "version": "2.28.0",
+  "whats_new": "- RevitSheet Web: icone novo; barra para filtrar linhas por texto, por valores de uma coluna ou so as alteradas; localizar e substituir (Ctrl+F / Ctrl+H); preencher a selecao ou so as vazias; exportar CSV e Ctrl+S para Excel; nome da tabela e mostrar cabecalhos no Tabela > Geral.",
   "dependencies": []
 }
