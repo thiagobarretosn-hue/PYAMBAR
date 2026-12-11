@@ -552,7 +552,7 @@ if schedule:
     print("Encontradas {} ocorrências".format(count))
     
     # Para aplicar no Revit, precisa de Transaction e código adicional
-    # (veja RevitSheet Pro script.py para implementação completa)
+    # (o RevitSheet Pro, aposentado em 10/12/2026, tinha a implementação completa: histórico do git)
 ```
 
 EXEMPLO 4 - Obter campos editáveis:
